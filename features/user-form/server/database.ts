@@ -7,9 +7,14 @@ export async function connectDB() {
     throw new Error("MONGODB_URI is not defined in environment variables");
   }
 
-  if (mongoose.connection.readyState === 1) {
-    return;
+  try {
+    if (mongoose.connection.readyState === 1) {
+      return;
+    } else {
+      await mongoose.connect(MONGODB_URI);
+      console.info("connected to db");
+    }
+  } catch (error) {
+    console.error("connection to db has error:", error);
   }
-  await mongoose.connect(MONGODB_URI);
-  console.info("connected to db");
 }
