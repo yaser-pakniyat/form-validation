@@ -1,4 +1,5 @@
 import { FormSchema } from "@/features/user-form/schemas/userForm.schema";
+import { connectDB } from "@/features/user-form/server/database";
 
 export async function POST(req: Request) {
   try {
@@ -17,6 +18,7 @@ export async function POST(req: Request) {
       );
     }
     const validData = result.data;
+    await connectDB();
   } catch (err) {
 
   }
