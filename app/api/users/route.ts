@@ -1,5 +1,6 @@
 import { FormSchema } from "@/features/user-form/schemas/userForm.schema";
 import { connectDB } from "@/features/user-form/server/database";
+import { User } from "@/features/user-form/server/user.model";
 
 export async function POST(req: Request) {
   try {
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
     }
     const validData = result.data;
     await connectDB();
+    const existingUser = await User.findOne({ phone: validData.phone });
   } catch (err) {
 
   }
