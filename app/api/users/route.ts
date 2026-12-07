@@ -21,6 +21,18 @@ export async function POST(req: Request) {
     const validData = result.data;
     await connectDB();
     const existingUser = await User.findOne({ phone: validData.phone });
+    if (existingUser) {
+      return Response.json(
+        {
+          success: false,
+          type: "business",
+          message: "This phone number is already registered",
+          errors: null,
+          data: null,
+        },
+        { status: 409 },
+      );
+    }
   } catch (err) {
 
   }
