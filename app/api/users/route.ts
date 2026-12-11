@@ -33,6 +33,8 @@ export async function POST(req: Request) {
         { status: 409 },
       );
     }
+
+    const newUser = await User.create(validData);
   } catch (err) {
 
   }
