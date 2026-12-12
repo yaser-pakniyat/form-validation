@@ -35,6 +35,16 @@ export async function POST(req: Request) {
     }
 
     const newUser = await User.create(validData);
+    return Response.json(
+      {
+        success: true,
+        type: "success",
+        message: "Registration completed successfully",
+        errors: null,
+        data: newUser,
+      },
+      { status: 201 },
+    );
   } catch (err) {
 
   }
