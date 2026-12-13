@@ -46,6 +46,16 @@ export async function POST(req: Request) {
       { status: 201 },
     );
   } catch (err) {
-
+    console.error("Server Error:", err);
+    return Response.json(
+      {
+        success: false,
+        type: "server",
+        message: "An unexpected server error occurred",
+        errors: null,
+        data: null,
+      },
+      { status: 500 },
+    );
   }
 }
