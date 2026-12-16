@@ -29,6 +29,12 @@ export default function UserForm() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
+
+    const result = await response.json();
+    if (response.status === 201 || result === "success") {
+      methods.reset();
+      return;
+    }
   };
 
   return (
