@@ -42,7 +42,7 @@ export default function UserForm() {
       <FormProvider {...methods}>
         <form
           className={styles.form}
-          onSubmit={methods.handleSubmit(onValid, oninvalid)}
+          onSubmit={methods.handleSubmit(onValid, onInvalid)}
         >
           <FirstNameField />
           <LastNameField />
