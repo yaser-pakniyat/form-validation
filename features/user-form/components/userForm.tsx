@@ -1,7 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import {
+  FormProvider,
+  SubmitErrorHandler,
+  SubmitHandler,
+  useForm,
+} from "react-hook-form";
 import { FormSchema } from "../schemas/userForm.schema";
 import type { FormData } from "../types/userForm.types";
 import {
@@ -35,6 +40,9 @@ export default function UserForm() {
       methods.reset();
       return;
     }
+  };
+  const onInvalid: SubmitErrorHandler<FormData> = (errors) => {
+    console.log("const onInvalid =", errors);
   };
 
   return (
