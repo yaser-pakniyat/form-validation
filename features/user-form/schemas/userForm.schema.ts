@@ -15,7 +15,10 @@ export const FormSchema = z.object({
   firstName: nameSchema,
   lastName: nameSchema,
   gender: z.enum(["male", "female"], { message: "Please select a gender" }),
-  phone: z.string().regex(/^0\d{10}$/, "Please enter a valid phone number"),
+  phone: z
+    .string()
+    .nonempty("This field is required")
+    .regex(/^0\d{10}$/, "Please enter a valid phone number"),
   agree: z.literal(true, {
     message: "You must accept the terms and conditions",
   }),
