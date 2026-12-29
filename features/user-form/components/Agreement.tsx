@@ -13,11 +13,11 @@ export default function Agreement() {
       <div className="flex gap-x-1">
         <label htmlFor="agree" className="text-xs">
           I agree{" "}
-          <Link className="text-blue-600" href="/terms">
+          <Link className="text-blue-600" href="/terms-and-privacy">
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link className="text-blue-600" href="/privacy">
+          <Link className="text-blue-600" href="/terms-and-privacy">
             Privacy Policy
           </Link>
         </label>
